@@ -55,7 +55,7 @@
     "test": "TZ=Europe/London jest",
     "check": "npm run typecheck && npm run lint && npm test",
     "coach:demo": "tsx server/demo.ts",
-    "publish": "npx eas-cli@latest update --channel main --message \"$(git log -1 --pretty=%s)\""
+    "publish": "npx eas-cli@latest update --channel main --environment production --message \"$(git log -1 --pretty=%s)\""
   },
   "private": true,
   "jest": {
