@@ -20,6 +20,18 @@ export function coachBaseUrl(): string | null {
 
 export class CoachUnavailableError extends Error {}
 
+/**
+ * The app was opened from Expo's servers (`npm run publish`), not from `npm run dev`, so there's no Mac to find
+ * the coach on. Its message is complete as it is.
+ */
+export class CoachNotRunningError extends CoachUnavailableError {
+  constructor() {
+    super(
+      "The AI coach runs on your Mac, so it isn't available when the app is opened from Expo. To use it, run `npm run dev` on your Mac and scan its QR code.",
+    );
+  }
+}
+
 const authHeaders = (): Record<string, string> =>
   process.env.EXPO_PUBLIC_COACH_TOKEN ? { authorization: `Bearer ${process.env.EXPO_PUBLIC_COACH_TOKEN}` } : {};
 
@@ -30,7 +42,7 @@ export async function sendTurn(
   signal?: AbortSignal,
 ): Promise<void> {
   const base = coachBaseUrl();
-  if (!base) throw new CoachUnavailableError("Can't work out where the coach server is.");
+  if (!base) throw new CoachNotRunningError();
 
   let res: Response;
   try {
@@ -73,7 +85,7 @@ export async function sendTurn(
 /** POSTs JSON to the coach server and returns the parsed reply (non-streaming endpoints). */
 async function postJson<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const base = coachBaseUrl();
-  if (!base) throw new CoachUnavailableError("Can't work out where the coach server is.");
+  if (!base) throw new CoachNotRunningError();
   let res: Response;
   try {
     res = await fetch(`${base}${path}`, {

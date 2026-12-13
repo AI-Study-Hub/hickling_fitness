@@ -49,6 +49,31 @@ To get the latest changes from Claude: `git pull`, then `npm install`, then `npm
 If Expo Go says the project needs a newer Expo Go, the project's Expo SDK is ahead of the App Store
 version — see the SDK note in `CLAUDE.md`.
 
+## Using it without your Mac (EAS Update)
+
+Publish the app to Expo's servers and Expo Go opens it from there — no Mac or `npm run dev` needed. It still opens
+inside Expo Go, and the AI coach and "Build workout with AI" still need your Mac (they run in the coach server).
+
+One-time, on your Mac in the project folder:
+
+```bash
+npx eas-cli@latest login              # the same Expo account you use in Expo Go
+npx eas-cli@latest update:configure   # links the project and adds the update settings to app.json
+git add -A && git commit -m "Link the project to Expo" && git push
+```
+
+If your Expo account was made with GitHub and has no password, set one at expo.dev (account settings) first.
+
+Then, whenever you want the latest version on your phone:
+
+```bash
+git pull
+npm run publish
+```
+
+On the iPhone, open Expo Go, signed in to the same account, find **Intense** under your projects and open the
+latest update. It stays in Expo Go after that; publish again to update it.
+
 ## The coach (Plan tab)
 
 The coach runs in a small server on your Mac (`server/`), next to Expo; your phone talks to it over Wi-Fi.

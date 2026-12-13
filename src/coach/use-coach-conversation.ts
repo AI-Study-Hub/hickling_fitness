@@ -6,7 +6,7 @@ import { useActivities } from '@/store/activities';
 import { newMessageId, pendingOutline, useCoach } from '@/store/coach';
 
 import { planApplication } from './apply';
-import { CoachUnavailableError, sendTurn } from './client';
+import { CoachNotRunningError, CoachUnavailableError, sendTurn } from './client';
 import type { Proposal, TurnEvent } from './contract';
 import { buildSnapshot } from './snapshot';
 
@@ -100,7 +100,9 @@ export function useCoachConversation() {
         text,
         at: Date.now(),
         error:
-          error instanceof CoachUnavailableError
+          error instanceof CoachNotRunningError
+            ? error.message
+            : error instanceof CoachUnavailableError
             ? `${error.message} Make sure \`npm run dev\` is running on your Mac and you're on the same Wi-Fi.`
             : `Something went wrong: ${error instanceof Error ? error.message : String(error)}`,
       });
