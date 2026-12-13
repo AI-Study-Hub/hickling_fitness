@@ -1,46 +1,47 @@
 /**
- * Design tokens for Intense: matte black with a cool blue cast, minimal and modern. Dark-only. Keep new UI on
- * these tokens rather than hard-coding hex values in components. Sport colours live in `src/data/sports.ts`.
+ * Design tokens for Intense: matte black and greys, minimal and modern, with a cool steel-grey accent. Dark-only.
+ * Keep new UI on these tokens rather than hard-coding hex values. Sport colours live in `src/data/sports.ts`.
  */
 
 export const Colors = {
-  // Surfaces — matte blacks with a slight blue tint
-  background: '#0B0D11',
-  backgroundAlt: '#101319',
-  header: '#161A22',
-  surface: '#161A22',
-  surfacePressed: '#1E232D',
-  surfaceBorder: '#272E3A',
-  separator: '#232A35',
-  tabBar: '#090B0E',
+  // Surfaces — matte, near-neutral blacks
+  background: '#0A0A0B',
+  backgroundAlt: '#0F1011',
+  header: '#161719',
+  surface: '#161719',
+  surfacePressed: '#1E1F22',
+  surfaceBorder: '#2A2B2F',
+  separator: '#232427',
+  tabBar: '#08090A',
   /** Rows of weeks that have already finished. */
-  pastWeek: '#12161D',
+  pastWeek: '#121315',
 
-  // Text — cool whites and greys
-  text: '#E9EDF5',
-  textMuted: '#98A2B5',
-  textSubtle: '#626D81',
-  textOnLight: '#0B0D11',
+  // Text — off-white and greys
+  text: '#ECEDEF',
+  textMuted: '#9C9FA6',
+  textSubtle: '#686B73',
+  textOnLight: '#0A0A0B',
 
   // Accents
-  light: '#E6ECF6',
-  accent: '#5AA8FF',
+  light: '#E6E7EA',
+  /** Steel grey: labels, checks, links, the wordmark dot. */
+  accent: '#B8C2CE',
   /** Brand surface: the avatar, the coach badge. */
-  brand: '#1F2836',
+  brand: '#202124',
   /** Progress chart line — Strava-style orange. */
   chart: '#FC5A1E',
   danger: '#F2555A',
-  marker: '#7B8597',
-  handle: '#3A4454',
-  tabActive: '#E9EDF5',
-  tabInactive: '#5A6578',
+  marker: '#7E8189',
+  handle: '#3C3E43',
+  tabActive: '#ECEDEF',
+  tabInactive: '#5E6168',
 } as const;
 
-/** The Intense mark: concentric octagons from matte black to blue (outer → inner). */
-export const BrandRings = ['#161C27', '#1F2B3E', '#2A4166', '#4A86E8'] as const;
+/** The Intense mark: concentric octagons from matte black through greys to a silver core (outer → inner). */
+export const BrandRings = ['#151517', '#202124', '#303136', '#C9CCD2'] as const;
 
-/** Background gradient behind the Today screen body (top → bottom): a blue haze fading to matte black. */
-export const TodayGradient = ['#1C2432', '#141922', '#0E1116', '#0B0D11'] as const;
+/** Background gradient behind the Today screen body (top → bottom): a soft grey haze fading to black. */
+export const TodayGradient = ['#232427', '#18191B', '#0F1011', '#0A0A0B'] as const;
 
 export const Spacing = {
   xs: 4,

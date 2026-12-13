@@ -3,8 +3,9 @@
 # Intense — project notes
 
 Personal iOS app (single user, Ewan) that copies Runna's flow but supports every sport. Brand: **Intense** —
-matte black with a cool blue cast, minimal (tokens and the `BrandRings` mark in `src/constants/theme.ts`).
-The repo is still `hickling_fitness`, and storage keys stay `hickling.*` (renaming them would lose saved data).
+matte black and greys with a steel-grey accent, minimal (tokens and the grey/silver `BrandRings` mark in
+`src/constants/theme.ts`; icons generated to match). App slug `intense`, Expo project `@hickles02/intense`.
+The GitHub repo is still `hickling_fitness`, and storage keys stay `hickling.*` (renaming them would lose data).
 Expo SDK 58 · React Native 0.88 · Expo Router · TypeScript · Zustand. Dark theme only.
 
 **The SDK follows the App Store's Expo Go**, which supports one SDK at a time (Apple doesn't allow older Expo Go
@@ -28,7 +29,7 @@ gets `emitter`/`navigateToTab` (`src/components/tab-bar.tsx`); ScrollView refs u
 - `src/store/activities.ts` — Zustand store persisted to AsyncStorage (`hickling.activities`).
   Activity dates are local `YYYY-MM-DD` strings; distance is stored in km.
 - `src/lib/dates.ts` — week maths (weeks start Monday), labels. `src/lib/format.ts` — durations/distances.
-- `src/constants/theme.ts` — Intense colour tokens (matte black + blue accent). Use tokens, not raw hex.
+- `src/constants/theme.ts` — Intense colour tokens (matte black, greys, steel-grey accent). Use tokens, not raw hex.
 - `docs/research/runna-ux.md` — Runna UX research and the list of ideas not built yet.
 - `docs/research/norwegian-method.md` — the coaching research behind the AI coach (with sources).
 - `docs/research/progression-deload.md` — progression, deload, taper and return-from-break research (with sources).

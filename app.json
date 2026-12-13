@@ -1,19 +1,19 @@
 {
   "expo": {
     "name": "Intense",
-    "slug": "hickling-fitness",
+    "slug": "intense",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "intense",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0B0D11",
+    "backgroundColor": "#0A0A0B",
     "platforms": [
       "ios",
       "web"
     ],
     "ios": {
-      "bundleIdentifier": "com.aistudyhub.hicklingfitness",
+      "bundleIdentifier": "com.aistudyhub.intense",
       "supportsTablet": false
     },
     "web": {
@@ -25,7 +25,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0B0D11",
+          "backgroundColor": "#0A0A0B",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
@@ -36,16 +36,10 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "66c30a54-f397-45df-bde8-ac0780371057"
-      }
+      "router": {}
     },
     "runtimeVersion": {
       "policy": "sdkVersion"
-    },
-    "updates": {
-      "url": "https://u.expo.dev/66c30a54-f397-45df-bde8-ac0780371057"
     },
     "android": {}
   }
