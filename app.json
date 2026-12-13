@@ -36,11 +36,21 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {}
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "69311fa1-b1b9-45e1-9834-bd8111d4dde7"
+      }
     },
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
-    "android": {}
+    "android": {},
+    "updates": {
+      "url": "https://u.expo.dev/69311fa1-b1b9-45e1-9834-bd8111d4dde7"
+    }
   }
 }
