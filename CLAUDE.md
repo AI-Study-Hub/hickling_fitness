@@ -5,13 +5,13 @@
 Personal iOS app (single user, Ewan) that copies Runna's flow but supports every sport. Brand: **Intense** —
 matte black with a cool blue cast, minimal (tokens and the `BrandRings` mark in `src/constants/theme.ts`).
 The repo is still `hickling_fitness`, and storage keys stay `hickling.*` (renaming them would lose saved data).
-Expo SDK 57 · React Native 0.86 · Expo Router · TypeScript · Zustand. Dark theme only.
+Expo SDK 58 · React Native 0.88 · Expo Router · TypeScript · Zustand. Dark theme only.
 
-**SDK version is pinned to what the App Store's Expo Go supports.** SDK 58 shipped 15 Oct 2026 but its
-Expo Go wasn't in the App Store yet, so the project was moved back to 57. Only upgrade
-(`npx expo install expo@^58 && npx expo install --fix`) once Expo Go supports it — the new Expo Go
-drops SDK 57, so upgrade promptly when it lands. SDK 58 changed the custom tab bar props
-(`emitter`/`navigateToTab` instead of `navigation`) — see `src/components/tab-bar.tsx`.
+**The SDK follows the App Store's Expo Go**, which supports one SDK at a time (Apple doesn't allow older Expo Go
+installs). We moved to SDK 58 on 13 Dec 2026 when Expo Go dropped 57. When Expo Go moves on again, upgrade with
+`EXPO_OFFLINE=1 npx expo install expo@^NN && EXPO_OFFLINE=1 npx expo install --fix` (if npm can't resolve
+peers, delete `node_modules` and `package-lock.json` and reinstall), then publish. SDK 58 notes: custom tab bar
+gets `emitter`/`navigateToTab` (`src/components/tab-bar.tsx`); ScrollView refs use `ScrollViewInstance`.
 
 ## Layout
 
